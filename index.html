@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask Me Anything — Search Engine</title>
+  <!-- Google Fonts: Outfit for brand, Inter for body and content -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Optional Ambient Background Grid -->
+  <div class="bg-pattern-grid" id="bgGrid"></div>
+
+  <div class="app-container">
+    
+    <!-- HEADER (Persistent top bar in results, floating in home) -->
+    <header class="app-header" id="appHeader">
+      <div class="header-left">
+        <div class="brand-logo" id="headerLogo">
+          <span class="brand-tag">Antigravity</span>
+          <span class="logo-text">Ask Me Anything</span>
+        </div>
+        
+        <div class="search-bar-container header-search" id="headerSearchContainer">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="headerSearchInput" class="search-input" placeholder="Search for documentation, articles, news..." autocomplete="off">
+          <button class="clear-btn" id="headerSearchClear" style="display: none;"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Settings Toggle button -->
+        <button class="icon-btn" id="settingsToggleBtn" title="Preferences">
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- LANDING VIEW (Minimalist Homepage) -->
+    <main class="home-view" id="homeView">
+      <div class="home-content">
+        
+        <!-- Optional Homepage Clock -->
+        <div class="home-clock" id="homeClock" style="display: none;">
+          <span class="clock-time" id="clockTime">00:00</span>
+          <span class="clock-date" id="clockDate">Wednesday, June 10</span>
+        </div>
+
+        <!-- Main Brand Logo -->
+        <div class="brand-hero">
+          <span class="hero-tagline">Antigravity</span>
+          <h1 class="hero-title">Ask Me Anything</h1>
+          <p class="hero-subtitle">Search Beyond Links</p>
+        </div>
+
+        <!-- Centered Search Box -->
+        <div class="search-container-wrapper">
+          <div class="search-bar-container home-search">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="homeSearchInput" class="search-input" placeholder="Find what matters..." autocomplete="off" autofocus>
+            <kbd class="kbd-hint">/</kbd>
+            <button class="clear-btn" id="homeSearchClear" style="display: none;"><i data-lucide="x"></i></button>
+          </div>
+
+          <!-- Quick Search Suggestions -->
+          <div class="search-suggestions" id="searchSuggestions" style="display: none;"></div>
+        </div>
+
+        <!-- Quick Access Shortcuts Grid -->
+        <div class="shortcuts-container" id="shortcutsWrapper">
+          <div class="shortcuts-grid" id="shortcutsGrid">
+            <!-- Rendered Dynamically -->
+            <button class="shortcut-card add-btn" id="addShortcutBtn">
+              <span class="shortcut-icon"><i data-lucide="plus"></i></span>
+              <span class="shortcut-title">Add Link</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Minimalist Homepage Footer -->
+      <footer class="home-footer">
+        <div class="footer-links">
+          <a href="#" id="footerSettingsLink">Preferences</a>
+          <a href="https://github.com" target="_blank">Documentation</a>
+        </div>
+        <div class="footer-info">Ask Me Anything v1.0.0</div>
+      </footer>
+    </main>
+
+    <!-- SEARCH RESULTS VIEW -->
+    <main class="results-view" id="resultsView" style="display: none;">
+      <!-- Category Filter Tabs -->
+      <div class="results-navigation">
+        <div class="nav-tabs">
+          <button class="tab-btn active" data-category="all">All</button>
+          <button class="tab-btn" data-category="docs">Documentation</button>
+          <button class="tab-btn" data-category="articles">Articles</button>
+          <button class="tab-btn" data-category="videos">Videos</button>
+          <button class="tab-btn" data-category="news">News</button>
+        </div>
+      </div>
+
+      <div class="results-layout">
+        
+        <!-- Main Search Results Column -->
+        <section class="results-column">
+          <!-- Search statistics -->
+          <div class="results-meta" id="resultsMeta">
+            Found 14 relevant documents (0.04s)
+          </div>
+
+          <!-- Main search results list -->
+          <div class="results-list" id="resultsList">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Traditional Pagination -->
+          <div class="pagination-bar" id="paginationBar">
+            <button class="page-btn prev" disabled><i data-lucide="chevron-left"></i> Previous</button>
+            <button class="page-btn num active">1</button>
+            <button class="page-btn num">2</button>
+            <button class="page-btn next">Next <i data-lucide="chevron-right"></i></button>
+          </div>
+        </section>
+
+        <!-- Sidebar (Optional Features & Details) -->
+        <aside class="results-sidebar">
+          
+          <!-- Quick Facts Panel (Rendered dynamically) -->
+          <div id="quickFactsContainer"></div>
+
+          <!-- Related Searches Panel -->
+          <div class="sidebar-card related-card" id="relatedSearchesCard" style="display: none;">
+            <h4 class="info-card-title">Related Searches</h4>
+            <div class="related-queries-list" id="relatedQueriesList">
+              <!-- Dynamically populated links -->
+            </div>
+          </div>
+
+          <!-- Search Insights Info Card -->
+          <div class="sidebar-card info-card">
+            <h4 class="info-card-title">Search Tips</h4>
+            <p class="info-card-body">Use quotation marks for exact matching. Press <code>/</code> at any time to focus the search bar.</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div> <!-- End App Container -->
+
+
+  <!-- ================= OVERLAYS & MODALS ================= -->
+
+  <!-- PREFERENCES SIDE SIDEBAR -->
+  <div class="preferences-panel" id="preferencesPanel">
+    <div class="panel-header">
+      <h3>Preferences</h3>
+      <button class="icon-btn close-panel-btn" id="closePreferencesBtn"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="panel-body">
+      <!-- Section: Themes -->
+      <div class="panel-section">
+        <h4>Visual Theme</h4>
+        <div class="theme-picker-grid">
+          <button class="theme-btn" data-theme-val="light">
+            <span class="theme-preview light"></span>
+            <span class="theme-name">Light</span>
+          </button>
+          <button class="theme-btn" data-theme-val="dark">
+            <span class="theme-preview dark"></span>
+            <span class="theme-name">Dark</span>
+          </button>
+          <button class="theme-btn" data-theme-val="graphite">
+            <span class="theme-preview graphite"></span>
+            <span class="theme-name">Graphite</span>
+          </button>
+          <button class="theme-btn" data-theme-val="nord">
+            <span class="theme-preview nord"></span>
+            <span class="theme-name">Nord</span>
+          </button>
+          <button class="theme-btn" data-theme-val="solarized">
+            <span class="theme-preview solarized"></span>
+            <span class="theme-name">Solarized</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section: Accent Color -->
+      <div class="panel-section">
+        <h4>Accent Color</h4>
+        <div class="accent-picker-row">
+          <button class="accent-btn blue" data-accent-val="blue" title="Blue"></button>
+          <button class="accent-btn emerald" data-accent-val="emerald" title="Emerald"></button>
+          <button class="accent-btn amber" data-accent-val="amber" title="Amber"></button>
+          <button class="accent-btn graphite" data-accent-val="graphite" title="Graphite"></button>
+        </div>
+      </div>
+
+      <!-- Section: Homepage Layout Toggles -->
+      <div class="panel-section">
+        <h4>Homepage Components</h4>
+        
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <h5>Show Clock</h5>
+            <p>Display current time on homepage</p>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="toggleClock">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <h5>Show Quick Links</h5>
+            <p>Display speed-dial shortcut grid</p>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="toggleShortcuts" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <h5>Show Background Grid</h5>
+            <p>Display subtle ambient dots grid</p>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="toggleGrid" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SHORTCUT DIALOG -->
+  <div class="dialog-overlay" id="addShortcutDialog" style="display: none;">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h4>Add Shortcut Link</h4>
+        <button class="icon-btn" id="closeShortcutDialogBtn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="shortcutForm" class="dialog-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="shortcutName">Name</label>
+          <input type="text" id="shortcutName" placeholder="e.g., GitHub" required>
+        </div>
+        <div class="form-group">
+          <label for="shortcutUrl">URL</label>
+          <input type="url" id="shortcutUrl" placeholder="https://github.com" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-muted" id="cancelShortcutBtn">Cancel</button>
+          <button type="submit" class="btn btn-accent">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
